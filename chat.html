@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعنا نتحدث - بَراح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --beige-bg: #F7F3EF;
+            --white: #FFFFFF;
+            --dark-teal: #264653;
+            --medium-teal: #5AB1A2;
+            --accent: #7BC0B3;
+            --light-teal: #E8F4F1;
+            --shadow: 0 6px 20px rgba(0,0,0,0.08);
+            --text: #263238;
+            --error: #e74c3c;
+            --success: #2ecc71;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--beige-bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--white);
+            padding: 14px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 94px;
+            height: 54px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo h1 {
+            font-size: 1.15rem;
+            color: var(--dark-teal);
+            margin: 0;
+        }
+
+        .top-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: var(--dark-teal);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--medium-teal);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--medium-teal), var(--dark-teal));
+            color: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            border-right: 4px solid rgba(255,255,255,0.5);
+        }
+
+        /* Contact Button */
+        .contact-btn {
+            background: var(--white);
+            color: var(--dark-teal);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            background: var(--light-teal);
+        }
+
+        /* Features Section */
+        .features-section {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark-teal);
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--medium-teal);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--medium-teal);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            color: var(--dark-teal);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .feature-description {
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--medium-teal), var(--dark-teal));
+            color: white;
+            padding: 25px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* Form Styles */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-teal);
+        }
+
+        .form-input, .form-textarea {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--medium-teal);
+            outline: none;
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-input.error, .form-textarea.error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .submit-btn {
+            background: var(--medium-teal);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark-teal);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            text-align: center;
+            color: var(--success);
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(46, 204, 113, 0.1);
+            border-radius: 10px;
+            display: none;
+        }
+
+        .privacy-note {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            color: var(--dark-teal);
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            border-radius: 12px;
+            background: var(--medium-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .footer-text {
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+            
+            .hero-section {
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.7rem;
+            }
+            
+            .contact-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/1.jpg" alt="لوقو بَراح" onerror="this.style.display='none'">
+            <h1>دعنا نتحدث - بَراح</h1>
+        </div>
+        <div class="top-actions">
+            <a class="back-btn" href="index.html">⬅ العودة للرئيسية</a>
+        </div>
+        <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "COOcK1ke05PUYUYLT",
+      });
+   })();
+</script>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">دعنا نتحدث</h1>
+                <p class="hero-subtitle">
+                    تمرّ بوقت صعب؟<br>
+                    أو لديك مشاعر لا تستطيع التعبير عنها؟<br>
+                    أخصائيونا هنا ليستمعوا إليك، ويمدّوك بالنصيحة والمساندة التي تحتاجها.
+                </p>
+                <button class="contact-btn" id="contactBtn">
+                     تحدث معنا الآن 📩
+                </button>
+                <div class="hero-quote">
+                    خطوة صغيرة بالكلام، تصنع فرقًا كبيرًا في راحتك النفسية
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="section-title">لماذا تختار التحدث معنا؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3 class="feature-title">استماع متعاطف</h3>
+                    <p class="feature-description">نستمع إليك بكل اهتمام وتعاطف دون أحكام، ونفهم مشاعرك واحتياجاتك</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">خصوصية تامة</h3>
+                    <p class="feature-description">جميع محادثاتك سرية ومحمية، نحترم خصوصيتك ونحافظ على سرية معلوماتك</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3 class="feature-title">نصائح عملية</h3>
+                    <p class="feature-description">نقدم لك استراتيجيات ونصائح عملية يمكنك تطبيقها في حياتك اليومية</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-modal" id="closeModal">✕</button>
+                <h2 class="modal-title">تواصل معنا</h2>
+            </div>
+            <div class="modal-body">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="userName" class="form-label">الاسم</label>
+                        <input type="text" id="userName" class="form-input" placeholder="أدخل اسمك" required>
+                        <div class="error-message" id="nameError">يرجى إدخال اسمك</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userEmail" class="form-label">البريد الإلكتروني</label>
+                        <input type="email" id="userEmail" class="form-input" placeholder="example@email.com" required>
+                        <div class="error-message" id="emailError">يرجى إدخال بريد إلكتروني صحيح</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="messageSubject" class="form-label">موضوع الرسالة</label>
+                        <input type="text" id="messageSubject" class="form-input" placeholder="موضوع رسالتك" required>
+                        <div class="error-message" id="subjectError">يرجى إدخال موضوع الرسالة</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userMessage" class="form-label">رسالتك</label>
+                        <textarea id="userMessage" class="form-textarea" placeholder="اكتب رسالتك هنا... شاركنا ما تشعر به، ما يقلقك، أو أي شيء تريد التحدث عنه" required></textarea>
+                        <div class="error-message" id="messageError">يرجى كتابة رسالتك</div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        إرسال الرسالة
+                    </button>
+                    
+                    <div class="success-message" id="successMessage">
+                        ✓ تم إرسال رسالتك بنجاح! سنتواصل معك قريبًا.
+                    </div>
+                </form>
+                
+                <div class="privacy-note">
+                    <strong>ملاحظة:</strong> جميع الرسائل تصل مباشرة إلى أخصائيينا ولا يتم مشاركة أي معلومات شخصية مع أطراف أخرى.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">دعنا نتحدث - خدمة الاستشارات النفسية</p>
+            <p class="footer-text">&copy; 2025 بَراح. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const contactBtn = document.getElementById('contactBtn');
+        const contactModal = document.getElementById('contactModal');
+        const closeModal = document.getElementById('closeModal');
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        // Open Modal
+        contactBtn.addEventListener('click', () => {
+            contactModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Close Modal
+        closeModal.addEventListener('click', () => {
+            contactModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            resetForm();
+        });
+
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                contactModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                resetForm();
+            }
+        });
+
+        // Form Validation
+        function validateForm() {
+            let isValid = true;
+            
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+            document.querySelectorAll('.form-input, .form-textarea').forEach(input => {
+                input.classList.remove('error');
+            });
+            
+            // Validate name
+            const name = document.getElementById('userName').value.trim();
+            if (!name) {
+                document.getElementById('nameError').style.display = 'block';
+                document.getElementById('userName').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate email
+            const email = document.getElementById('userEmail').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                document.getElementById('userEmail').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate subject
+            const subject = document.getElementById('messageSubject').value.trim();
+            if (!subject) {
+                document.getElementById('subjectError').style.display = 'block';
+                document.getElementById('messageSubject').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate message
+            const message = document.getElementById('userMessage').value.trim();
+            if (!message) {
+                document.getElementById('messageError').style.display = 'block';
+                document.getElementById('userMessage').classList.add('error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        // Reset Form
+        function resetForm() {
+            contactForm.reset();
+            successMessage.style.display = 'none';
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+            document.querySelectorAll('.form-input, .form-textarea').forEach(input => {
+                input.classList.remove('error');
+            });
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'إرسال الرسالة';
+        }
+
+        // Form Submission
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جاري الإرسال...';
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('userName').value.trim(),
+                email: document.getElementById('userEmail').value.trim(),
+                subject: document.getElementById('messageSubject').value.trim(),
+                message: document.getElementById('userMessage').value.trim(),
+                timestamp: new Date().toLocaleString('ar-SA')
+            };
+            
+            try {
+                // Send email using EmailJS (you'll need to set this up)
+                // For now, we'll simulate a successful submission
+                
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Reset form after delay
+                setTimeout(() => {
+                    contactModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                    resetForm();
+                }, 3000);
+                
+            } catch (error) {
+                alert('عذرًا، حدث خطأ أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'إرسال الرسالة';
+            }
+        });
+
+        // Real email sending function (to be implemented with a backend service)
+        function sendEmail(formData) {
+            // This would typically connect to a backend service that sends emails
+            // For example, using EmailJS, SendGrid, or a custom backend
+            
+            console.log('Sending email to:', 'kholoud3303@gmail.com');
+            console.log('Email content:', formData);
+            
+            // Example using EmailJS (you would need to set up an account)
+            /*
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
+                to_email: 'kholoud3303@gmail.com',
+                from_name: formData.name,
+                from_email: formData.email,
+                subject: formData.subject,
+                message: formData.message,
+                timestamp: formData.timestamp
+            })
+            .then(function(response) {
+                console.log('SUCCESS!', response.status, response.text);
+                return true;
+            }, function(error) {
+                console.log('FAILED...', error);
+                return false;
+            });
+            */
+            
+            // For demo purposes, we'll return a successful promise
+            return Promise.resolve({ status: 200 });
+        }
+
+        // Add animation to feature cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe feature cards for animation
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

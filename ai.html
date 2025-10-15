@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>بَراح — مساعد الصحة النفسية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --beige-bg:#F7F3EF;
+      --white:#FFFFFF;
+      --dark-teal:#264653;
+      --medium-teal:#5AB1A2;
+      --accent:#7BC0B3;
+      --shadow: 0 6px 20px rgba(0,0,0,0.08);
+      --text:#263238;
+    }
+    *{box-sizing:border-box;font-family:'Tajawal',sans-serif}
+    body{
+      margin:0;background:var(--beige-bg);color:var(--text);
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      background:var(--white);padding:14px 20px;box-shadow:var(--shadow);
+      display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:20;
+    }
+    .logo{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo img{width:94px;height:54px;border-radius:8px;object-fit:cover}
+    .logo h1{font-size:1.15rem;color:var(--dark-teal);margin:0}
+    .top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+    .back-btn{
+      background:var(--dark-teal);color:var(--white);padding:8px 14px;border-radius:999px;
+      text-decoration:none;font-weight:600;box-shadow:var(--shadow)
+    }
+    .container{max-width:980px;margin:28px auto;padding:0 18px;}
+    .card{
+      background:var(--white);border-radius:18px;padding:18px;box-shadow:var(--shadow);
+      width: 100%;
+    }
+
+    /* chat area */
+    .chat-wrap{display:flex;gap:20px;align-items:flex-start}
+    .left-col{flex:1}
+    .right-col{width:300px;flex-shrink:0}
+
+    .intro{padding:14px 18px;border-radius:12px;background:linear-gradient(90deg,var(--medium-teal),var(--dark-teal));color:#fff;margin-bottom:18px}
+    .intro h2{margin:0;font-size:1.1rem}
+    .intro p{margin:8px 0 0;font-size:0.95rem;opacity:0.95}
+
+    /* messages */
+    .chat-window{
+      height:310px;overflow:auto;padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.9));
+      border:1px solid rgba(0,0,0,0.03);
+    }
+    .messages{display:flex;flex-direction:column;gap:12px}
+    .msg{max-width:80%;padding:12px 14px;border-radius:12px;line-height:1.5;word-break:break-word}
+    .msg.user{align-self:flex-end;background:linear-gradient(90deg,#ffffff, #f0f8ff);border:1px solid rgba(0,0,0,0.04)}
+    .msg.bot{align-self:flex-start;background:linear-gradient(90deg,var(--medium-teal),var(--dark-teal));color:#fff}
+    .meta{font-size:0.75rem;opacity:0.7;margin-top:6px}
+
+    /* typing */
+    .typing{display:inline-block;height:8px;width:36px;background:rgba(255,255,255,0.25);border-radius:999px;position:relative}
+    .typing::after{content:'';position:absolute;left:6px;top:2px;height:4px;width:4px;background:#fff;border-radius:50%;box-shadow:8px 0 #fff,16px 0 #fff;animation:blink 1s infinite}
+    @keyframes blink{0%,100%{opacity:0.25}50%{opacity:1}}
+
+    /* quick replies */
+    .quick{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+    .chip{background:var(--white);padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,0.06);cursor:pointer}
+    .chip:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+
+    /* input */
+    .composer{display:flex;gap:10px;margin-top:12px;align-items:center}
+    .input{
+      flex:1;background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;border:1px solid rgba(0,0,0,0.05)
+    }
+    .input input{border:0;outline:none;width:100%;font-size:1rem;padding:8px}
+    .send-btn{background:var(--dark-teal);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .send-btn:active{transform:translateY(1px)}
+    .small-note{font-size:0.9rem;color:rgba(0,0,0,0.6);margin-top:8px}
+
+    /* right column content */
+    .mood-box{padding:12px;border-radius:12px;background:linear-gradient(180deg,var(--white),#fbfcfc);text-align:center}
+    .mood-box h4{margin:6px 0;color:var(--dark-teal)}
+    .resource{margin-top:12px;padding:10px;border-radius:10px;background:linear-gradient(90deg,#fff,#f7f9f8);font-size:0.95rem}
+
+    /* responsive */
+    @media (max-width:980px){.chat-wrap{flex-direction:column}.right-col{width:100%}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <!-- ضعّي هنا لوقو موقعك أو اسم -->
+    <img src="img/1.jpg" alt="لوقو بَراح" onerror="this.style.display='none'">
+    <h1>بَراح — مساعد الصحة النفسية</h1>
+  </div>
+
+  <div class="top-actions">
+    <a class="back-btn" href="index.html">⬅ العودة للرئيسية</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card chat-wrap">
+
+    <div class="left-col">
+      <div class="intro">
+        <h2>مرحبا — أنا بَراح، هنا لأسمعك.</h2>
+        <p>اتكلمي براحتك: اسردي شعورك، وأنا أعطيك تعاطف، اقتراحات عملية، وتمارين تنفّس قصيرة. المحادثة خاصة عندك (محليًا).</p>
+      </div>
+
+      <div id="chatWindow" class="chat-window">
+        <div id="messages" class="messages"></div>
+      </div>
+
+      <div class="quick">
+        <div class="chip" onclick="sendQuick('أشعر بحزن')">أشعر بحزن</div>
+        <div class="chip" onclick="sendQuick('قلق وتوتر')">قلق وتوتر</div>
+        <div class="chip" onclick="sendQuick('أحتاج نصيحة سريعة')">نصيحة سريعة</div>
+        <div class="chip" onclick="sendQuick(' اليوم حلو')"> اليوم حلو</div>
+        <div class="chip" onclick="sendQuick('تمرين تنفس')">تمرين تنفس</div>
+      </div>
+
+      <div class="composer">
+        <div class="input">
+          <input id="userInput" type="text" placeholder="اكتب رسالة... واضغط Enter أو إرسال">
+        </div>
+        <button class="send-btn" onclick="handleSend()">إرسال</button>
+      </div>
+
+      <div class="small-note">المحادثة محفوظة محليًا في جهازك. البوت ليس بديلاً عن الاستشارة المهنية.</div>
+    </div>
+
+    <div class="right-col">
+      <div class="mood-box">
+        <h4>معلومات ونصائح سريعة</h4>
+        <div class="resource">
+          <p><strong>تمرين التنفس 4-7-8:</strong> شهيق من الأنف لمدة 4 ثوان، حبس النفس 7 ثوان، زفير من الفم لمدة 8 ثوان. كرري 4 مرات.</p>
+        </div>
+        <div class="resource">
+          <p><strong>تخفيف القلق:</strong> اكتبي ما يقلقك على ورقة، ثم مزقيها أو أحرقيها رمزيًا.</p>
+        </div>
+        <div class="resource">
+          <p><strong>لتحسين المزاج:</strong> اخرجي للطبيعة، استمعي لموسيقى هادئة، تواصلي مع صديق مقرب.</p>
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="back-btn" style="background:var(--medium-teal);color:#fff;border:none" onclick="clearConversation(true)">مسح المحادثة</button>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="mood-box" style="margin-top:12px">
+        <h4>متى أحتاج مساعدة متخصصة؟</h4>
+        <p style="font-size:0.95rem;color:rgba(0,0,0,0.7)">إذا كان الانزعاج شديدًا، أفكار إيذاء الذات، أو تأثير على الدراسة والروتين—ابحثي عن أخصائي أو تواصلي مع جهة طوارئ محلية فورًا.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // حفظ واستعادة المحادثة من localStorage
+  const MESSAGES_KEY = 'barah_ai_messages_v1';
+  const messagesEl = document.getElementById('messages');
+  const inputEl = document.getElementById('userInput');
+
+  // تحميل محفوظات
+  let convo = JSON.parse(localStorage.getItem(MESSAGES_KEY) || '[]');
+
+  // قاموس لتصحيح الأخطاء الإملائية
+  const spellingCorrections = {
+    'حزين': ['حزين', 'حزن', 'حزينة', 'حزنان', 'حزنانة', 'حزينه'],
+    'قلق': ['قلق', 'قلاق', 'قنق', 'قلقان', 'قلقانه', 'قلقانه'],
+    'توتر': ['توتر', 'توتير', 'توثر', 'توتّر'],
+    'حزن': ['حزن', 'حزان', 'حزين', 'حزينة'],
+    'فرح': ['فرح', 'فرحان', 'فرحانه', 'فرحة'],
+    'تعب': ['تعب', 'تعبان', 'تعبانه', 'تعبانة'],
+    'نعسان': ['نعسان', 'نعسانه', 'نعسانة', 'نعس'],
+    'مرهق': ['مرهق', 'مرهقة', 'مرهقان', 'مرهقانه'],
+    'سعيد': ['سعيد', 'سعيدة', 'سعدان', 'سعدانه']
+  };
+
+  // بعض عبارات التعاطف والردود القابلة لإعادة الاستخدام (بالعربية)
+  const empathicReplies = {
+    default: [
+      "أفهم شعورك — شكراً لمشاركتك معي. ممكن توضحي لي أكثر عن اللي حصل؟",
+      "يا ليت أقدر أعطيك حضن الآن. أقدر أساعدك بتمارين بسيطة إذا حبيتي.",
+      "حسّيت بشعورك، وحقيقي مهم نعرف منين يجي. هل تبغين نصيحة سريعة أو نشاط قصير؟",
+      "شكرًا لأنك تشاركين مشاعرك معي. هذا خطوة شجاعة. ممكن تحكي لي أكثر؟",
+      "أنا هنا لأسمعك وأدعمك. كل ما تقولينه مهم. تفضلي تشاركي ما يجول في خاطرك."
+    ],
+    sadness: [
+      "حزينين معاك… زين إنك شاركتني، الكلام يخفف. ودك نتكلم عن سبب الحزن أو نشاط يريحك؟",
+      "الوجع اللي تحسّينه حقيقي. في أشياء بسيطة ممكن تخفف مؤقتاً: شاي دافي، تمارين تنفّس، مشي قصير.",
+      "أشعر معك في هذا الحزن. هل تريدين أن نحاول معًا إيجاد طريقة لتخفيف هذا الشعور؟",
+      "الحزن مشاعر طبيعية وتمر على الجميع. مشاركتك له معي خطوة أولى نحو التعامل معه.",
+      "لنحاول معًا: اكتبي ثلاثة أشياء صغيرة تشعرين بالامتنان لها اليوم، مهما كانت بسيطة."
+    ],
+    anxiety: [
+      "القلق يُرهق بصراحة، خلينا نجرب تمرين تنفّس 4-4-4 سهل مع بعض.",
+      "أحيانًا تقسيم المهمة إلى خطوات صغيرة يخفف الضغط. ودّك أساعدك نفصل خطة صغيرة الآن؟",
+      "القلق طبيعي في بعض الأحيان. دعينا نحاول تحديد مصدر القلق ونتعامل معه خطوة بخطوة.",
+      "هل جربتي تقنية 5-4-3-2-1؟ انظري حولك واذكري 5 أشياء ترينها، 4 أشياء تلمسينها، 3 أشياء تسمعينها، شيئين تشمينهما، وشيء واحد تتذوقينه.",
+      "خذي نفسًا عميقًا وذكري نفسك أنك قادرة على التعامل مع هذا الموقف. أنا هنا لدعمك."
+    ],
+    positive: [
+      "جميل! إن يومك حلو — خلينا نحتفل بإنجاز بسيط اليوم ",
+      "هذا شعور رائع. تريدين اقتراح نشاط يحافظ على الطاقة الإيجابية؟",
+      "رائع! الإيجابية تساعد في تحسين الصحة النفسية. هل تريدين مشاركة ما جعلك تشعرين بهذا الشعور الجميل؟",
+      "هذا يذكرني بأنه حتى في الأيام الصعبة، هناك لحظات جميلة. دعينا نحاول تكريس وقت للاستمتاع بهذا الشعور.",
+      "ممتاز! الإيجابية معدية. هل تريدين أن نبحث عن طرق لنشر هذا الشعور الإيجابي للآخرين؟"
+    ],
+    tired: [
+      "التعب يحتاج راحة حقيقية، جربي نوم قصير أو استرخاء عيون لمدة 10 دقائق.",
+      "خذي نفس عميق واسمحي لجسدك بالراحة — حتى لحظات صغيرة تفيد.",
+      "التعب يؤثر على الصحة النفسية. هل تحصلين على قسط كافٍ من النوم؟",
+      "جربي أخذ استراحة قصيرة من الشاشات، واشربي كوبًا من الماء، وتنفسي بعمق.",
+      "الراحة مهمة لاستعادة الطاقة. هل يمكنك تخصيص وقت للراحة اليوم؟"
+    ],
+    breathing: [
+      "لنجرب تمرين التنفس 4-7-8: شهيق من الأنف لمدة 4 ثوان، حبس النفس 7 ثوان، زفير من الفم لمدة 8 ثوان. كرري 4 مرات.",
+      "تمرين التنفس البطني: ضعي يد على بطنك، شهيق عميق حتى تتحرك اليد، زفير بطيء. كرري 5 مرات.",
+      "تنفس المربع: شهيق 4 ثوان، حبس 4 ثوان، زفير 4 ثوان، حبس 4 ثوان. كرري 5 مرات.",
+      "تنفس الاسترخاء: شهيق بطيء وعميق، تخيل الهواء يملأ رئتيك، ثم زفير بطيء مع إطلاق التوتر. كرري 10 مرات."
+    ]
+  };
+
+  // كلمات مفتاحية لتحديد المزاج / المخاطر
+  const keywords = {
+    sadness: ["حزن","حزين","موجوع","تبكي","ابكي","بكيت","مكسورة","مزاجي تعبان"],
+    anxiety: ["قلق","متوتر","توتر","خايفة","خائف","خوف","مضطرب","لا أقدر","انزعاج"],
+    positive: ["حلو","فرح","مبسوط","ممتاز","تمام","سعيد"],
+    tired: ["تعب","مرهق","نعسان","منهك","تعبانة"],
+    breathing: ["تنفس","شهيق","زفير","نفس","تمارين تنفس","نصيحة","نشاط","اي","ايوه"],
+    suicidal: ["انتحر","أقتل نفسي","أفكر أنهي حياتي","أريد أن أموت","انتهي","انتحار","اموت","اقتل"]
+  };
+
+  // تعليمات الأمان عند وجود كلمات انتحارية
+  function isCrisis(text){
+    const t = text.toLowerCase();
+    return keywords.suicidal.some(k => t.includes(k));
+  }
+
+  // تصحيح الأخطاء الإملائية
+  function correctSpelling(text) {
+    let correctedText = text;
+    for (const [correct, variations] of Object.entries(spellingCorrections)) {
+      for (const variation of variations) {
+        if (text.includes(variation)) {
+          correctedText = correctedText.replace(new RegExp(variation, 'g'), correct);
+        }
+      }
+    }
+    return correctedText;
+  }
+
+  // إضافة رسالة للعرض وللحفظ
+  function pushMessage(role, text, meta=''){
+    const msg = {role, text, meta, time: new Date().toISOString()};
+    convo.push(msg);
+    localStorage.setItem(MESSAGES_KEY, JSON.stringify(convo));
+    renderMessages();
+  }
+
+  function renderMessages(){
+    messagesEl.innerHTML = '';
+    convo.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (m.role==='user' ? 'user' : 'bot');
+      div.innerHTML = `<div>${escapeHtml(m.text)}</div><div class="meta" style="text-align:${m.role==='user'?'right':'left'}">${(new Date(m.time)).toLocaleTimeString()}</div>`;
+      messagesEl.appendChild(div);
+    });
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function escapeHtml(unsafe) {
+    return unsafe.replace(/[&<"'>]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]; });
+  }
+
+  // تحليل بسيط للمشاعر
+  function detectMood(text){
+    const t = text.toLowerCase();
+    if (keywords.sadness.some(k => t.includes(k))) return 'sadness';
+    if (keywords.anxiety.some(k => t.includes(k))) return 'anxiety';
+    if (keywords.positive.some(k => t.includes(k))) return 'positive';
+    if (keywords.tired.some(k => t.includes(k))) return 'tired';
+    if (keywords.breathing.some(k => t.includes(k))) return 'breathing';
+    if (isCrisis(text)) return 'suicidal';
+    return 'default';
+  }
+
+  // توليد رد بوت بسيط مع قواعد أمان
+  function generateBotReply(userText){
+    const correctedText = correctSpelling(userText);
+    const mood = detectMood(correctedText);
+    
+    // جرم أمان: إذا كلام فيه خطورة (إيذاء ذاتي)، نتعامل بحذر
+    if (mood === 'suicidal') {
+      return {
+        text: `أسمعك وأقدّر شجاعتك إنك شاركت هالكلام. هذا الشي جدًا مهم: إذا كنت تشعرين بخطر فوري أو تفكير بإيذاء نفسك، رجاءً تواصلي فورًا مع طوارئ السعودية "937" أو أحد موثوق (عائلة/صديق/مختص). أنا موجودة هنا أسمعك لكن إذا في خطر لازم مساعدة مباشرة. هل تبين أساعدك بخطوات فورية لتهدئة الآن؟`,
+        urgent: true
+      };
+    }
+
+    // رد بناءً على المزاج المكتشف
+    const pool = empathicReplies[mood] || empathicReplies.default;
+    // نختار رد عشوائي من المصفوفة
+    const reply = pool[Math.floor(Math.random() * pool.length)];
+    // أحيانًا نزود اقتراح عملي
+    let suggestion = '';
+    if (mood === 'anxiety') suggestion = 'أبغى أقدملك تمرين تنفّس قصير؟ ابدأي بـ: شهيق 4 ثواني — حبّس 4 — زفير 4، كرري 4 مرات.';
+    if (mood === 'sadness') suggestion = 'لو تبي، نكتب قائمة صغيرة لثلاث أشياء ممتنة اليوم؟ أو نجرّب نشاط بسيط يخفف الحزن.';
+    if (mood === 'tired') suggestion = 'جربي نوم القيلولة القصير 15-20 دقيقة أو استرخاء عينين من الشاشة 10 دقائق.';
+    if (mood === 'positive') suggestion = 'جميل! خليني أساعدك تحولين هالطاقة لإنجاز صغير اليوم.';
+    if (mood === 'breathing') suggestion = 'تمرين التنفس 4-7-8: شهيق من الأنف لمدة 4 ثوان، حبس النفس 7 ثوان، زفير من الفم لمدة 8 ثوان. كرري 4 مرات.';
+    
+    return {text: reply + (suggestion? ("\n\n" + suggestion) : ""), urgent:false};
+  }
+
+  // إرسال المستخدم
+  function handleSend(){
+    const txt = inputEl.value.trim();
+    if(!txt) return;
+    pushMessage('user', txt);
+    inputEl.value = '';
+    // عرض مؤشّر كتابة
+    showTyping();
+    setTimeout(()=> {
+      // تحقق أمني وحساس
+      if (isCrisis(txt)) {
+        const bot = generateBotReply(txt);
+        pushMessage('bot', bot.text);
+        hideTyping();
+        // لا نرسل بعد - لكن نعرض تنبيه واضح
+        alert('إذا فيه خطر فوري — تواصلي مع خدمات الطوارئ أو شخص موثوق فوراً.');
+        return;
+      }
+      const botRes = generateBotReply(txt);
+      pushMessage('bot', botRes.text);
+      hideTyping();
+    }, 800 + Math.random()*800);
+  }
+
+  function showTyping(){
+    const div = document.createElement('div');
+    div.className = 'msg bot';
+    div.id = 'typingIndicator';
+    div.innerHTML = `<div class="typing"></div>`;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function hideTyping(){
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
+  }
+
+  // quick replies
+  function sendQuick(text){
+    inputEl.value = text;
+    handleSend();
+  }
+
+  // مسح المحادثة
+  function clearConversation(confirmFirst=false){
+    if(confirmFirst && !confirm('تبين تمسحين المحادثة المحفوظة؟')) return;
+    convo=[]; localStorage.removeItem(MESSAGES_KEY);
+    renderMessages();
+  }
+
+  // إرسال عند enter
+  inputEl.addEventListener('keydown', (e)=> {
+    if(e.key === 'Enter') handleSend();
+  });
+
+  // عند التحميل - عرض التاريخ الترحيبي إذا محادثة فاضية
+  (function init(){
+    if(convo.length === 0){
+      pushMessage('bot', `أهلًا! أنا بَراح — مساعدتك هنا خصوصية وممكن أحاول أسمعك وأساعدك بخطوات بسيطة. أي شيء تبينه تبدأين فيه؟`);
+      // remove initial double persistence (we pushed one bot message so convo length > 0)
+      convo = JSON.parse(localStorage.getItem(MESSAGES_KEY) || '[]');
+    } else {
+      renderMessages();
+    }
+  })();
+
+  // حمايات بسيطة (escape)
+  // انتهى السكربت
+</script>
+
+</body>
+</html>

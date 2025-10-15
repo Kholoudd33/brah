@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بَراح - الصحة النفسية أولوية</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="img/1.jpg" class="logo-img">
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#goals">الأهداف</a></li>
+        <li><a href="#audience">الفئة المستهدفة</a></li>
+        <li><a href="#topics">المواضيع</a></li>
+        <li><a href="#features">المميزات</a></li>
+        <li><a href="#tips">النصائح</a></li>
+      </ul>
+    </div>
+  </nav>
+
+ <!-- الأهداف -->
+<section id="goals" class="section fade-in">
+  <div class="goals-container">
+    <div class="goals-image">
+      <img src="img/7.jpg" alt="الأهداف">
+    </div>
+
+    <div class="goals-content">
+      <h2 class="section-title">أهداف بَراح</h2>
+      <p class="section-desc">
+        يهدف <strong>بَراح</strong> إلى تعزيز الوعي النفسي لدى طالبات الثانوية والجامعة عبر محتوى مبسّط وتفاعلي
+        يجعل العناية بالصحة النفسية تجربة ممتعة وآمنة.
+      </p>
+
+      <div class="goals-grid">
+        <div class="goal-card"> تحويل العادات الصحية إلى تجربة محفزة من خلال برامج ومكافآت مشوقة.</div>
+        <div class="goal-card"> توفير مرشد بسيط لدعم الوعي الذاتي والمهارات الحياتية اليومية.</div>
+        <div class="goal-card"> إنشاء مساحة آمنة للتعبير عن المشاعر ومتابعة المزاج اليومي.</div>
+        <div class="goal-card"> تغيير النظرة السلبية حول طلب المساعدة النفسية وتعزيز مفهوم العناية الذاتية.</div>
+        <div class="goal-card"> ضمان بيئة سرّية تحافظ على خصوصية الطالبات وتشجع التفاعل بثقة.</div>
+        <div class="goal-card"> تقديم أدوات ومصادر دقيقة لتطوير مهارات إدارة الضغط النفسي والأكاديمي.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- الفئة المستهدفة -->
+<section id="audience" class="section fade-in">
+  <h2 class="section-title main-title">الفئة المستهدفة</h2>
+  <h3 class="sub-title">لماذا طلاب الثانوي والجامعة؟</h3>
+
+  <div class="audience-cards">
+
+    <div class="audience-card">
+      <h4>١. يواجهون ضغط الدراسة والاختبارات</h4>
+      <p>فترة الامتحانات والتحضير للمستقبل تسبب ضغوطًا نفسية كبيرة، مما يؤثر على الصحة النفسية للطلاب.</p>
+    </div>
+
+    <div class="audience-card">
+      <h4>٢. يعيشون فترة المراهقة أو بداية الاستقلالية</h4>
+      <p>مرحلة تتطلب درجة عالية من الوعي الذاتي والدعم النفسي، نظرًا لما يواجهونه من تغيرات حياتية وشخصية.</p>
+    </div>
+
+    <div class="audience-card">
+      <h4>٣. أكثر عرضة للقلق والاكتئاب</h4>
+      <p>تشير الإحصاءات إلى ارتفاع نسبة المشاكل النفسية بين هذه الفئة بسبب الضغوط الأكاديمية والاجتماعية.</p>
+    </div>
+
+    <div class="audience-card">
+      <h4>٤. يفتقرون لمصادر مبسطة وممتعة</h4>
+      <p>معظم المحتوى المتوفر رسمي ومعقد، بينما يحتاج الطلاب إلى أسلوب مبسط، تفاعلي، وممتع يناسب أعمارهم.</p>
+    </div>
+
+    <div class="audience-card">
+      <h4>٥. الوقاية المبكرة أفضل من العلاج المتأخر</h4>
+      <p>تعليم مهارات التعامل مع الضغوط من سن مبكر يبني أساسًا قويًا لصحة نفسية متوازنة في المستقبل.</p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- المواضيع -->
+<section id="topics" class="section fade-in">
+  <h2 class="section-title">المواضيع</h2>
+  <div class="topics-grid">
+    <div class="topic-card" onclick="openTopic(1)"> التعامل مع الضغوط💡</div>
+    <div class="topic-card" onclick="openTopic(2)"> تنظيم الوقت 🕒</div>
+    <div class="topic-card" onclick="openTopic(3)"> الوعي النفسي 🧠</div>
+    <div class="topic-card" onclick="openTopic(4)"> التغذية والمزاج 🥗</div>
+  </div>
+</section>
+
+<!-- النافذة المنبثقة (تظهر عند الضغط على أي موضوع) -->
+<div id="topicModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeTopic()">&times;</span>
+    <h3 id="topicTitle"></h3>
+    <p id="topicText"></p>
+  </div>
+</div>
+
+
+<!-- المميزات -->
+<section id="features" class="section fade-in">
+  <h2 class="section-title">المميزات</h2>
+
+  <div class="features-slider">
+    <div class="feature-card" onclick="location.href='inspiration.html'">
+      <img src="img/2.png" alt="زاوية الإلهام">
+      <div class="feature-info">
+        <h3> زاوية الإلهام</h3>
+        <p>قصص واقتباسات قصيرة تذكّرك أنك أقوى مما تتوقع.</p>
+      </div>
+    </div>
+
+    <div class="feature-card" onclick="location.href='chat.html'">
+      <img src="img/4.png" alt="دعنا نتحدث">
+      <div class="feature-info">
+        <h3> دعنا نتحدث</h3>
+        <p>تحدث بارتياح في مساحة آمنة وسرّية لتحسين صحتك النفسية.</p>
+      </div>
+    </div>
+
+    <div class="feature-card" onclick="location.href='challenges.html'">
+      <img src="img/3.png" alt="تحديات ومكافآت">
+      <div class="feature-info">
+        <h3> تحديات ومكافآت</h3>
+        <p>حوّل العادات الصحية إلى تجربة ممتعة من خلال التحديات اليومية.</p>
+      </div>
+    </div>
+
+    <div class="feature-card" onclick="location.href='ai.html'">
+      <img src="img/5.png" alt="ذكاء اصطناعي مبسط">
+      <div class="feature-info">
+        <h3> ذكاء اصطناعي مبسط</h3>
+        <p>ذكاء اصطناعي يساعدك في دعمك النفسي وتنظيم يومك.</p>
+      </div>
+    </div>
+
+    <div class="feature-card" onclick="location.href='journal.html'">
+      <img src="img/6.png" alt="دفتر السرّ">
+      <div class="feature-info">
+        <h3> دفتر السرّ</h3>
+        <p>مساحتك الخاصة لتدوين مشاعرك ويومياتك بكل خصوصية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+ <!-- النصائح -->
+<section id="tips" class="section fade-in">
+  <h2 class="section-title">النصائح في بَراح</h2>
+
+  <div class="tips-grid">
+
+    <div class="tip-card">
+      <div class="circle"></div>
+      <h3> التقط لحظة تسعدك</h3>
+      <p>الأشياء الصغيرة تخفف توترك اليومي — حتى منظر بسيط أو ضحكة صديق. اللحظات الصغيرة تصنع الفارق الكبير.</p>
+    </div>
+
+    <div class="tip-card">
+      <div class="circle"></div>
+      <h3> طلب المساعدة ليس ضعفًا</h3>
+      <p>بل دليل على الشجاعة والوعي. التحدث مع صديق، قريب، أو مختص يمكن أن يخفف عنك الكثير. تشير الدراسات إلى أن الناس غالبًا يبالغون في تقدير مدى انزعاج الآخرين من طلب المساعدة، بينما في الحقيقة أغلبهم مستعدون للدعم، فقط اطلب.</p>
+    </div>
+
+    <div class="tip-card">
+      <div class="circle"></div>
+      <h3> صندوق السعادة</h3>
+      <p>كلما حدث شيء يفرحك، حتى لو كان بسيطًا، دوّنه على ورقة وضعه في صندوق، ثم افتحه في نهاية الشهر لترى كم من الجمال مرّ عليك.</p>
+    </div>
+
+    <div class="tip-card">
+      <div class="circle"></div>
+      <h3> اكتب شعورك ولا تكتمه</h3>
+      <p>خذ دقيقتين اليوم ودوّن في ورقة أو في الموقع كيف تشعر الآن ولماذا. الكتابة لمشاعرك تقلل التوتر وتساعدك على فهم نفسك أكثر، حتى لو لم تشارك ما كتبته مع أحد.</p>
+    </div>
+
+    <div class="tip-card">
+      <div class="circle"></div>
+      <h3> استمع إلى البودكاست</h3>
+      <p>استمع إلى حلقة بودكاست أثناء المشي أو قبل النوم، فهي تساعدك على الاسترخاء والشعور بالراحة.</p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- الفوتر -->
+ <div id="footer"></div>
+
+<script>
+  fetch("footer.html")
+    .then(response => response.text())
+    .then(data => document.getElementById("footer").innerHTML = data);
+</script>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

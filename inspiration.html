@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زاوية الإلهام - بَراح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --beige-bg: #F7F3EF;
+            --white: #FFFFFF;
+            --dark-teal: #264653;
+            --medium-teal: #5AB1A2;
+            --accent: #7BC0B3;
+            --light-teal: #E8F4F1;
+            --shadow: 0 6px 20px rgba(0,0,0,0.08);
+            --text: #263238;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--beige-bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--white);
+            padding: 14px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 94px;
+            height: 54px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo h1 {
+            font-size: 1.15rem;
+            color: var(--dark-teal);
+            margin: 0;
+        }
+
+        .top-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: var(--dark-teal);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--medium-teal);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 28px auto;
+            padding: 0 18px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: var(--dark-teal);
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .page-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--medium-teal);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .section-title {
+            color: var(--dark-teal);
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--medium-teal);
+            font-size: 1.6rem;
+        }
+
+        /* Quotes Section */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .quote-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .quote-card:before {
+            content: '"';
+            font-size: 80px;
+            color: var(--medium-teal);
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            color: var(--medium-teal);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        /* Stories Section */
+        .stories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .story-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .story-header {
+            background: linear-gradient(135deg, var(--medium-teal), var(--dark-teal));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .story-title {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .story-body {
+            padding: 25px;
+        }
+
+        .story-quote {
+            font-style: italic;
+            color: var(--dark-teal);
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--light-teal);
+            border-radius: 10px;
+            border-right: 4px solid var(--medium-teal);
+        }
+
+        .story-content {
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .story-lesson {
+            background: var(--beige-bg);
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            color: var(--dark-teal);
+            border-right: 4px solid var(--accent);
+        }
+
+        /* Daily Inspiration */
+        .daily-inspiration {
+            background: linear-gradient(135deg, var(--medium-teal), var(--dark-teal));
+            color: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .daily-title {
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .daily-quote {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            line-height: 1.7;
+        }
+
+        .daily-author {
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            color: var(--dark-teal);
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .quotes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stories-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/1.jpg" alt="لوقو بَراح" onerror="this.style.display='none'">
+            <h1>زاوية الإلهام - بَراح</h1>
+        </div>
+        <div class="top-actions">
+            <a class="back-btn" href="index.html">⬅ العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">زاوية الإلهام</h1>
+        
+        <!-- Daily Inspiration -->
+        <div class="daily-inspiration">
+            <h2 class="daily-title">إلهام اليوم</h2>
+            <p class="daily-quote">"في كل يوم جديد، فرصة جديدة لتبدأ من نفسك"</p>
+            <p class="daily-author">- مقولة تحفيزية</p>
+        </div>
+        
+        <!-- Quotes Section -->
+        <h2 class="section-title">اقتباسات ملهمة</h2>
+        <div class="quotes-grid">
+            <div class="quote-card">
+                <p class="quote-text">في كل يوم جديد، فرصة جديدة لتبدأ من نفسك</p>
+                <p class="quote-author">- مقولة تحفيزية</p>
+            </div>
+            
+            <div class="quote-card">
+                <p class="quote-text">احلم، وتعلم، وخلّ تجربتك تحكي قصتك</p>
+                <p class="quote-author">- مقولة تحفيزية</p>
+            </div>
+            
+            <div class="quote-card">
+                <p class="quote-text">القوة الحقيقية: إنك ترجع توقف بعد كل تعب</p>
+                <p class="quote-author">- مقولة تحفيزية</p>
+            </div>
+            
+            <div class="quote-card">
+                <p class="quote-text">التغيير الكبير يبدأ من قرار صغير</p>
+                <p class="quote-author">- من قصة نوف</p>
+            </div>
+            
+            <div class="quote-card">
+                <p class="quote-text">بعض الهزات تصحينا، ما تكسرنا</p>
+                <p class="quote-author">- من قصة ريان</p>
+            </div>
+            
+            <div class="quote-card">
+                <p class="quote-text">التحكم بالنفس أهم من تذكر كل الإجابات</p>
+                <p class="quote-author">- من قصة خالد</p>
+            </div>
+        </div>
+        
+        <!-- Success Stories -->
+        <h2 class="section-title">قصص نجاح ملهمة</h2>
+        <div class="stories-container">
+            <!-- Story 1 -->
+            <div class="story-card">
+                <div class="story-header">
+                    <h3 class="story-title">نوف والسؤال اللي غيّر تفكيرها</h3>
+                </div>
+                <div class="story-body">
+                    <blockquote class="story-quote">"كل شيء صعب، كل شيء ضدّي."</blockquote>
+                    <div class="story-content">
+                        <p>نوف كانت تشتكي دايم من صعوبة الحياة والدراسة. شعرت أن كل شيء يعمل ضدها ولا فائدة من المحاولة.</p>
+                        <p>في يوم من الأيام، قال لها معلمتها بهدوء: "جربي تسألين نفسك: وش الشيء البسيط اللي أقدر أبدأ فيه اليوم؟"</p>
+                        <p>هذا السؤال البسيط غيّر منظور نوف تمامًا. بدأت تتساءل عن الخطوات الصغيرة التي يمكنها اتخاذها بدلاً من التركيز على الصورة الكبيرة المخيفة.</p>
+                        <p>من يومها بدأت نوف بخطوات صغيرة: تنظيم وقتها، قراءة صفحة واحدة يوميًا، تحسين خطها خطوة بخطوة.</p>
+                        <p>بعد فترة ليست بالطويلة، تحسنت حالتها النفسية والأكاديمية بشكل ملحوظ، حتى صارت الأولى في صفها.</p>
+                    </div>
+                    <div class="story-lesson">
+                        تعلّمت نوف أن التغيير الكبير يبدأ من قرار صغير
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Story 2 -->
+            <div class="story-card">
+                <div class="story-header">
+                    <h3 class="story-title">ريان والفشل الذي كان بداية النجاح</h3>
+                </div>
+                <div class="story-body">
+                    <blockquote class="story-quote">"ظننت أنها النهاية... لكنها كانت البداية"</blockquote>
+                    <div class="story-content">
+                        <p>ريان كان طالبًا مجتهدًا، لكنه فشل في اختبار مهم ظن أنه سيحدد مستقبله. شعر بالإحباط الشديد واعتقد أن هذا الفشل يعني نهاية أحلامه.</p>
+                        <p>بعد أيام من اليأس، بدأ ريان يتأمل في أسباب فشله. اكتشف أن طريقة مذاكرته غير منظمة، وأنه كان يركز على الحفظ دون الفهم.</p>
+                        <p>قرر ريان أن يتعلم من فشله بدلاً أن يستسلم له. غير طريقة مذاكرته، ركز على الفهم العميق للمواد، ووضع جدولاً واقعياً للمراجعة.</p>
+                        <p>لم يتحسن أداء ريان الأكاديمي فحسب، بل أصبح أكثر وعيًا بنقاط قوته وضعفه، وأكثر قدرة على مواجهة التحديات.</p>
+                    </div>
+                    <div class="story-lesson">
+                        بعض الهزات تصحينا، ما تكسرنا
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Story 3 -->
+            <div class="story-card">
+                <div class="story-header">
+                    <h3 class="story-title">خالد والتحكم في القلق</h3>
+                </div>
+                <div class="story-body">
+                    <blockquote class="story-quote">"تمام، أكمل اللي أعرفه"</blockquote>
+                    <div class="story-content">
+                        <p>خالد كان يعاني من قلق الامتحانات الشديد. في أحد الامتحانات المهمة، وجد نفسه غير قادر على تذكر إجابة سؤال مهم.</p>
+                        <p>بدلاً من الذعر، أخذ خالد نفسًا عميقًا وقال لنفسه: "تمام، أكمل اللي أعرفه".</p>
+                        <p>تابع خالد حل بقية الأسئلة التي يعرفها، ثم عاد إلى السؤال الصعب في النهاية. هذه الاستراتيجية منحته الثقة والوقت الكافي للتفكير بوضوح.</p>
+                        <p>اكتشف خالد أن التحكم في ردة فعله تجاه المواقف الصعبة أهم من معرفة كل الإجابات. تعلم أن الهدوء في الأزمات يفتح أبوابًا للحلول.</p>
+                    </div>
+                    <div class="story-lesson">
+                        التحكم بالنفس أهم من تذكر كل الإجابات
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>زاوية الإلهام - بَراح &copy; 2025</p>
+        <p>نتمنى لك يومًا ملهمًا ومليئًا بالإيجابية</p>
+    </footer>
+
+    <script>
+        // Daily inspiration quotes array
+        const dailyQuotes = [
+            {
+                text: "في كل يوم جديد، فرصة جديدة لتبدأ من نفسك",
+                author: "مقولة تحفيزية"
+            },
+            {
+                text: "النجاح ليس نقطة وصول، بل رحلة مستمرة من التعلم والنمو",
+                author: "مقولة تحفيزية"
+            },
+            {
+                text: "أصغر الخطوات تقود إلى أكبر الإنجازات عندما تستمر في السير",
+                author: "من قصة نوف"
+            },
+            {
+                text: "الفشل ليس عكس النجاح، بل جزء من طريق النجاح",
+                author: "من قصة ريان"
+            },
+            {
+                text: "الهدوء في العاصفة يجعلنا نرى بوضوح ما يخفى على الآخرين",
+                author: "من قصة خالد"
+            }
+        ];
+
+        // Function to change daily quote
+        function changeDailyQuote() {
+            const quoteElement = document.querySelector('.daily-quote');
+            const authorElement = document.querySelector('.daily-author');
+            
+            // Get a random quote
+            const randomIndex = Math.floor(Math.random() * dailyQuotes.length);
+            const randomQuote = dailyQuotes[randomIndex];
+            
+            // Update the quote and author
+            quoteElement.textContent = `"${randomQuote.text}"`;
+            authorElement.textContent = `- ${randomQuote.author}`;
+        }
+
+        // Change quote every 10 seconds (for demonstration)
+        // In a real scenario, you might want to change it daily
+        setInterval(changeDailyQuote, 10000);
+
+        // Add animation to cards when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animation
+        document.querySelectorAll('.quote-card, .story-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

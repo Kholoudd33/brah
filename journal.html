@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal My - دفتر يومياتي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --beige-bg: #F7F3EF;
+            --white: #FFFFFF;
+            --dark-teal: #264653;
+            --medium-teal: #5AB1A2;
+            --accent: #7BC0B3;
+            --light-brown: #E8D5C4;
+            --paper: #f0eeea;
+            --shadow: 0 6px 20px rgba(0,0,0,0.08);
+            --text: #263238;
+            --error: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--beige-bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        header {
+            background: var(--white);
+            padding: 14px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 94px;
+            height: 54px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo h1 {
+            font-size: 1.15rem;
+            color: var(--dark-teal);
+            margin: 0;
+        }
+
+        .top-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: var(--dark-teal);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 28px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            width: 100%;
+        }
+
+        /* Lock Screen Styles */
+        .lock-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .lock-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: var(--dark-teal);
+        }
+
+        .password-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .password-input {
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .password-input:focus {
+            border-color: var(--medium-teal);
+            outline: none;
+        }
+
+        .password-btn {
+            background: var(--dark-teal);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .password-btn:hover {
+            background: var(--medium-teal);
+        }
+
+        .setup-password {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        /* Journal Styles */
+        .journal-container {
+            display: none;
+        }
+
+        .journal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .journal-title {
+            font-size: 1.5rem;
+            color: var(--dark-teal);
+            margin: 0;
+        }
+
+        .journal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .journal-btn {
+            background: var(--medium-teal);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.3s;
+        }
+
+        .journal-btn:hover {
+            background: var(--dark-teal);
+        }
+
+        .journal-btn.lock {
+            background: var(--dark-teal);
+        }
+
+        .journal-btn.lock:hover {
+            background: #1a3340;
+        }
+
+        .journal-btn.delete {
+            background: var(--warning);
+        }
+
+        .journal-btn.delete:hover {
+            background: #e67e22;
+        }
+
+        .journal-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .journal-date {
+            font-size: 1.1rem;
+            color: var(--medium-teal);
+            margin-bottom: 10px;
+        }
+
+        .journal-textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            background-color: var(--paper);
+            font-family: 'Tajawal', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .journal-textarea:focus {
+            border-color: var(--medium-teal);
+            outline: none;
+        }
+
+        .journal-entries {
+            margin-top: 30px;
+        }
+
+        .entries-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .entries-title {
+            font-size: 1.3rem;
+            color: var(--dark-teal);
+            margin: 0;
+        }
+
+        .entries-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .entries-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .entry-item {
+            background: var(--paper);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--medium-teal);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .entry-item:hover {
+            transform: translateX(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .entry-item.selected {
+            border-left-color: var(--warning);
+            background: #fef9e7;
+        }
+
+        .entry-date {
+            font-weight: 600;
+            color: var(--dark-teal);
+            margin-bottom: 5px;
+        }
+
+        .entry-preview {
+            color: #666;
+            font-size: 0.9rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .entry-actions {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            display: none;
+            gap: 5px;
+        }
+
+        .entry-item:hover .entry-actions {
+            display: flex;
+        }
+
+        .entry-action-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .entry-action-btn.delete {
+            color: var(--error);
+        }
+
+        .entry-action-btn.delete:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        .entry-action-btn.edit {
+            color: var(--medium-teal);
+        }
+
+        .entry-action-btn.edit:hover {
+            background: var(--medium-teal);
+            color: white;
+        }
+
+        .empty-entries {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Selection Actions */
+        .selection-actions {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .selection-info {
+            color: var(--dark-teal);
+            font-weight: 500;
+        }
+
+        .selection-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .selection-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .selection-btn.delete {
+            background: var(--error);
+            color: white;
+        }
+
+        .selection-btn.delete:hover {
+            background: #c0392b;
+        }
+
+        .selection-btn.cancel {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .selection-btn.cancel:hover {
+            background: #7f8c8d;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: var(--shadow);
+            animation: modalAppear 0.3s ease-out;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-title {
+            margin-top: 0;
+            color: var(--dark-teal);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-teal);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: var(--medium-teal);
+            outline: none;
+        }
+
+        .form-input.error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            border-radius: 2px;
+            background: #eee;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .password-requirements {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .requirement.valid {
+            color: var(--success);
+        }
+
+        .requirement.invalid {
+            color: #999;
+        }
+
+        .requirement-icon {
+            font-size: 0.9rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.confirm {
+            background: var(--medium-teal);
+            color: white;
+        }
+
+        .modal-btn.confirm:hover {
+            background: var(--dark-teal);
+        }
+
+        .modal-btn.cancel {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .modal-btn.cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .modal-btn.warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .modal-btn.warning:hover {
+            background: #e67e22;
+        }
+
+        .success-message {
+            text-align: center;
+            color: var(--success);
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .journal-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .journal-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .entries-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .entries-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .selection-actions {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .selection-buttons {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/1.jpg" alt="لوقو بَراح" onerror="this.style.display='none'">
+            <h1>Journal My - دفتر يومياتي</h1>
+        </div>
+        <div class="top-actions">
+            <a class="back-btn" href="index.html">⬅ العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <!-- Lock Screen -->
+            <div id="lockScreen" class="lock-screen">
+                <div class="lock-icon">🔒</div>
+                <h2>دفتر يومياتي الشخصي</h2>
+                <p>هذا الدفتر خاص بك فقط. أدخل كلمة السر للوصول إليه.</p>
+                
+                <form id="passwordForm" class="password-form">
+                    <input type="password" id="passwordInput" class="password-input" placeholder="كلمة السر" required>
+                    <button type="submit" class="password-btn">فتح الدفتر</button>
+                </form>
+                
+                <div id="setupPassword" class="setup-password" style="display: none;">
+                    <p>يبدو أنك تستخدم الدفتر لأول مرة. يرجى تعيين كلمة سر جديدة:</p>
+                    <form id="newPasswordForm" class="password-form">
+                        <input type="password" id="newPasswordInput" class="password-input" placeholder="كلمة السر الجديدة" required>
+                        <input type="password" id="confirmPasswordInput" class="password-input" placeholder="تأكيد كلمة السر" required>
+                        <button type="submit" class="password-btn">تعيين كلمة السر</button>
+                    </form>
+                </div>
+                
+                <p id="passwordError" style="color: red; display: none;">كلمة السر غير صحيحة. حاول مرة أخرى.</p>
+            </div>
+
+            <!-- Journal Content -->
+            <div id="journalContainer" class="journal-container">
+                <div class="journal-header">
+                    <h2 class="journal-title">دفتر يومياتي</h2>
+                    <div class="journal-actions">
+                        <button id="newEntryBtn" class="journal-btn">✏️ تدوينة جديدة</button>
+                        <button id="changePasswordBtn" class="journal-btn">🔑 تغيير كلمة السر</button>
+                        <button id="deleteEntriesBtn" class="journal-btn delete" style="display: none;">🗑️ حذف المحدد</button>
+                        <button id="lockJournalBtn" class="journal-btn lock">🔒 قفل الدفتر</button>
+                    </div>
+                </div>
+
+                <div class="journal-content">
+                    <div class="journal-date" id="currentDate"></div>
+                    <textarea id="journalTextarea" class="journal-textarea" placeholder="اكتب هنا ما يدور في خاطرك... مشاعرك، أفكارك، أو أي شيء تريد توثيقه في يومياتك."></textarea>
+                    <button id="saveEntryBtn" class="journal-btn">💾 حفظ التدوينة</button>
+                </div>
+
+                <div class="journal-entries">
+                    <div class="entries-header">
+                        <h3 class="entries-title">التدوينات السابقة</h3>
+                        <div class="entries-actions">
+                            <button id="selectAllBtn" class="journal-btn" style="display: none;">☑️ تحديد الكل</button>
+                            <button id="deselectAllBtn" class="journal-btn" style="display: none;">❌ إلغاء التحديد</button>
+                            <button id="toggleSelectBtn" class="journal-btn">📋 وضع التحديد</button>
+                        </div>
+                    </div>
+
+                    <div id="selectionActions" class="selection-actions">
+                        <div class="selection-info" id="selectionInfo">تم تحديد <span id="selectedCount">0</span> تدوينة</div>
+                        <div class="selection-buttons">
+                            <button class="selection-btn cancel" id="cancelSelection">إلغاء</button>
+                            <button class="selection-btn delete" id="deleteSelected">حذف المحدد</button>
+                        </div>
+                    </div>
+
+                    <div id="entriesList" class="entries-list">
+                        <!-- Entries will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">تغيير كلمة السر</h3>
+            <p class="modal-subtitle">لحماية دفتر يومياتك، يرجى تعيين كلمة سر قوية</p>
+            
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="currentPassword" class="form-label">كلمة السر الحالية</label>
+                    <input type="password" id="currentPassword" class="form-input" placeholder="أدخل كلمة السر الحالية" required>
+                    <div id="currentPasswordError" class="error-message">كلمة السر الحالية غير صحيحة</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPassword" class="form-label">كلمة السر الجديدة</label>
+                    <input type="password" id="newPassword" class="form-input" placeholder="أدخل كلمة السر الجديدة" required>
+                    <div class="password-strength">
+                        <div id="passwordStrengthBar" class="password-strength-bar"></div>
+                    </div>
+                    <div id="newPasswordError" class="error-message">كلمة السر يجب أن تكون 6 أحرف على الأقل</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmNewPassword" class="form-label">تأكيد كلمة السر الجديدة</label>
+                    <input type="password" id="confirmNewPassword" class="form-input" placeholder="أعد إدخال كلمة السر الجديدة" required>
+                    <div id="confirmPasswordError" class="error-message">كلمات السر غير متطابقة</div>
+                </div>
+                
+                <div class="password-requirements">
+                    <div class="requirement invalid" id="lengthRequirement">
+                        <span class="requirement-icon">○</span>
+                        <span>6 أحرف على الأقل</span>
+                    </div>
+                    <div class="requirement invalid" id="numberRequirement">
+                        <span class="requirement-icon">○</span>
+                        <span>تحتوي على رقم واحد على الأقل</span>
+                    </div>
+                </div>
+            </form>
+            
+            <div id="successMessage" class="success-message">
+                ✓ تم تغيير كلمة السر بنجاح
+            </div>
+            
+            <div class="modal-actions">
+                <button id="cancelChangePassword" class="modal-btn cancel">إلغاء</button>
+                <button id="confirmChangePassword" class="modal-btn confirm">تغيير كلمة السر</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteConfirmModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">تأكيد الحذف</h3>
+            <p class="modal-subtitle" id="deleteConfirmMessage">هل أنت متأكد من أنك تريد حذف التدوينة المحددة؟ هذا الإجراء لا يمكن التراجع عنه.</p>
+            
+            <div class="modal-actions">
+                <button id="cancelDelete" class="modal-btn cancel">إلغاء</button>
+                <button id="confirmDelete" class="modal-btn warning">🗑️ نعم، احذف</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Keys for localStorage
+        const JOURNAL_PASSWORD_KEY = 'journal_password';
+        const JOURNAL_ENTRIES_KEY = 'journal_entries';
+
+        // Global variables
+        let isSelectionMode = false;
+        let selectedEntries = new Set();
+        let currentEditingEntry = null;
+
+        // DOM Elements
+        const lockScreen = document.getElementById('lockScreen');
+        const journalContainer = document.getElementById('journalContainer');
+        const passwordForm = document.getElementById('passwordForm');
+        const passwordInput = document.getElementById('passwordInput');
+        const setupPassword = document.getElementById('setupPassword');
+        const newPasswordForm = document.getElementById('newPasswordForm');
+        const newPasswordInput = document.getElementById('newPasswordInput');
+        const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+        const passwordError = document.getElementById('passwordError');
+        const currentDate = document.getElementById('currentDate');
+        const journalTextarea = document.getElementById('journalTextarea');
+        const saveEntryBtn = document.getElementById('saveEntryBtn');
+        const newEntryBtn = document.getElementById('newEntryBtn');
+        const changePasswordBtn = document.getElementById('changePasswordBtn');
+        const deleteEntriesBtn = document.getElementById('deleteEntriesBtn');
+        const lockJournalBtn = document.getElementById('lockJournalBtn');
+        const entriesList = document.getElementById('entriesList');
+        const toggleSelectBtn = document.getElementById('toggleSelectBtn');
+        const selectAllBtn = document.getElementById('selectAllBtn');
+        const deselectAllBtn = document.getElementById('deselectAllBtn');
+        const selectionActions = document.getElementById('selectionActions');
+        const selectionInfo = document.getElementById('selectionInfo');
+        const selectedCount = document.getElementById('selectedCount');
+        const cancelSelection = document.getElementById('cancelSelection');
+        const deleteSelected = document.getElementById('deleteSelected');
+        const changePasswordModal = document.getElementById('changePasswordModal');
+        const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+        const deleteConfirmMessage = document.getElementById('deleteConfirmMessage');
+        const cancelDelete = document.getElementById('cancelDelete');
+        const confirmDelete = document.getElementById('confirmDelete');
+
+        // Check if password is set
+        const savedPassword = localStorage.getItem(JOURNAL_PASSWORD_KEY);
+        if (!savedPassword) {
+            setupPassword.style.display = 'block';
+        }
+
+        // Set current date
+        function setCurrentDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            currentDate.textContent = now.toLocaleDateString('ar-SA', options);
+        }
+
+        // Load entries from localStorage
+        function loadEntries() {
+            const entries = JSON.parse(localStorage.getItem(JOURNAL_ENTRIES_KEY) || '[]');
+            displayEntries(entries);
+        }
+
+        // Display entries in the list
+        function displayEntries(entries) {
+            if (entries.length === 0) {
+                entriesList.innerHTML = '<div class="empty-entries">لا توجد تدوينات سابقة. ابدأ بكتابة أول تدوينة!</div>';
+                return;
+            }
+
+            // Sort entries by date (newest first)
+            entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            entriesList.innerHTML = '';
+            entries.forEach(entry => {
+                const entryElement = document.createElement('div');
+                entryElement.className = `entry-item ${selectedEntries.has(entry.id) ? 'selected' : ''}`;
+                entryElement.dataset.id = entry.id;
+                entryElement.innerHTML = `
+                    <div class="entry-actions">
+                        <button class="entry-action-btn edit" onclick="editEntry(${entry.id})">✏️</button>
+                        <button class="entry-action-btn delete" onclick="deleteSingleEntry(${entry.id})">🗑️</button>
+                    </div>
+                    <div class="entry-date">${formatDate(entry.date)}</div>
+                    <div class="entry-preview">${entry.content.substring(0, 100)}...</div>
+                `;
+                entryElement.addEventListener('click', (e) => {
+                    if (!e.target.closest('.entry-actions')) {
+                        if (isSelectionMode) {
+                            toggleEntrySelection(entry.id);
+                        } else {
+                            loadEntry(entry);
+                        }
+                    }
+                });
+                entriesList.appendChild(entryElement);
+            });
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-SA', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Load a specific entry
+        function loadEntry(entry) {
+            journalTextarea.value = entry.content;
+            currentDate.textContent = formatDate(entry.date);
+            currentEditingEntry = entry.id;
+        }
+
+        // Edit an entry
+        function editEntry(entryId) {
+            const entries = JSON.parse(localStorage.getItem(JOURNAL_ENTRIES_KEY) || '[]');
+            const entry = entries.find(e => e.id === entryId);
+            if (entry) {
+                loadEntry(entry);
+                journalTextarea.focus();
+            }
+        }
+
+        // Save new entry
+        function saveEntry() {
+            const content = journalTextarea.value.trim();
+            if (!content) {
+                alert('يرجى كتابة محتوى قبل الحفظ');
+                return;
+            }
+
+            const entries = JSON.parse(localStorage.getItem(JOURNAL_ENTRIES_KEY) || '[]');
+            
+            if (currentEditingEntry) {
+                // Update existing entry
+                const entryIndex = entries.findIndex(e => e.id === currentEditingEntry);
+                if (entryIndex !== -1) {
+                    entries[entryIndex].content = content;
+                    entries[entryIndex].date = new Date().toISOString();
+                }
+            } else {
+                // Create new entry
+                const newEntry = {
+                    id: Date.now(),
+                    date: new Date().toISOString(),
+                    content: content
+                };
+                entries.push(newEntry);
+            }
+
+            localStorage.setItem(JOURNAL_ENTRIES_KEY, JSON.stringify(entries));
+            
+            loadEntries();
+            journalTextarea.value = '';
+            setCurrentDate();
+            currentEditingEntry = null;
+            
+            alert('تم حفظ التدوينة بنجاح!');
+        }
+
+        // Create new entry
+        function newEntry() {
+            if (journalTextarea.value.trim() && !confirm('هل تريد إنشاء تدوينة جديدة؟ سيتم فقدان المحتوى الحالي غير المحفوظ.')) {
+                return;
+            }
+            
+            journalTextarea.value = '';
+            setCurrentDate();
+            currentEditingEntry = null;
+        }
+
+        // Delete single entry
+        function deleteSingleEntry(entryId) {
+            if (confirm('هل أنت متأكد من أنك تريد حذف هذه التدوينة؟ هذا الإجراء لا يمكن التراجع عنه.')) {
+                deleteEntries([entryId]);
+            }
+        }
+
+        // Delete multiple entries
+        function deleteEntries(entryIds) {
+            const entries = JSON.parse(localStorage.getItem(JOURNAL_ENTRIES_KEY) || '[]');
+            const filteredEntries = entries.filter(entry => !entryIds.includes(entry.id));
+            localStorage.setItem(JOURNAL_ENTRIES_KEY, JSON.stringify(filteredEntries));
+            
+            // Clear selection
+            selectedEntries.clear();
+            updateSelectionUI();
+            
+            loadEntries();
+            
+            if (entryIds.length === 1) {
+                alert('تم حذف التدوينة بنجاح!');
+            } else {
+                alert(`تم حذف ${entryIds.length} تدوينة بنجاح!`);
+            }
+        }
+
+        // Toggle selection mode
+        function toggleSelectionMode() {
+            isSelectionMode = !isSelectionMode;
+            
+            if (isSelectionMode) {
+                toggleSelectBtn.textContent = '❌ إنهاء التحديد';
+                selectAllBtn.style.display = 'block';
+                deselectAllBtn.style.display = 'block';
+                deleteEntriesBtn.style.display = 'block';
+            } else {
+                toggleSelectBtn.textContent = '📋 وضع التحديد';
+                selectAllBtn.style.display = 'none';
+                deselectAllBtn.style.display = 'none';
+                deleteEntriesBtn.style.display = 'none';
+                selectionActions.style.display = 'none';
+                selectedEntries.clear();
+                updateEntriesDisplay();
+            }
+        }
+
+        // Toggle entry selection
+        function toggleEntrySelection(entryId) {
+            if (selectedEntries.has(entryId)) {
+                selectedEntries.delete(entryId);
+            } else {
+                selectedEntries.add(entryId);
+            }
+            updateSelectionUI();
+        }
+
+        // Select all entries
+        function selectAllEntries() {
+            const entries = JSON.parse(localStorage.getItem(JOURNAL_ENTRIES_KEY) || '[]');
+            selectedEntries = new Set(entries.map(entry => entry.id));
+            updateSelectionUI();
+        }
+
+        // Deselect all entries
+        function deselectAllEntries() {
+            selectedEntries.clear();
+            updateSelectionUI();
+        }
+
+        // Update selection UI
+        function updateSelectionUI() {
+            selectedCount.textContent = selectedEntries.size;
+            
+            if (selectedEntries.size > 0) {
+                selectionActions.style.display = 'flex';
+                selectionInfo.textContent = `تم تحديد ${selectedEntries.size} تدوينة`;
+            } else {
+                selectionActions.style.display = 'none';
+            }
+            
+            updateEntriesDisplay();
+        }
+
+        // Update entries display
+        function updateEntriesDisplay() {
+            const entryElements = document.querySelectorAll('.entry-item');
+            entryElements.forEach(element => {
+                const entryId = parseInt(element.dataset.id);
+                if (selectedEntries.has(entryId)) {
+                    element.classList.add('selected');
+                } else {
+                    element.classList.remove('selected');
+                }
+            });
+        }
+
+        // Show delete confirmation
+        function showDeleteConfirmation() {
+            if (selectedEntries.size === 0) {
+                alert('يرجى تحديد تدوينات للحذف أولاً');
+                return;
+            }
+            
+            const count = selectedEntries.size;
+            deleteConfirmMessage.textContent = count === 1 
+                ? 'هل أنت متأكد من أنك تريد حذف التدوينة المحددة؟ هذا الإجراء لا يمكن التراجع عنه.'
+                : `هل أنت متأكد من أنك تريد حذف ${count} تدوينة؟ هذا الإجراء لا يمكن التراجع عنه.`;
+            
+            deleteConfirmModal.style.display = 'flex';
+        }
+
+        // Lock journal
+        function lockJournal() {
+            localStorage.removeItem('journal_unlocked');
+            lockScreen.style.display = 'flex';
+            journalContainer.style.display = 'none';
+        }
+
+        // Change password
+        function changePassword() {
+            resetPasswordForm();
+            changePasswordModal.style.display = 'flex';
+        }
+
+        // Reset password form
+        function resetPasswordForm() {
+            changePasswordForm.reset();
+            currentPasswordError.style.display = 'none';
+            newPasswordError.style.display = 'none';
+            confirmPasswordError.style.display = 'none';
+            successMessage.style.display = 'none';
+            passwordStrengthBar.style.width = '0%';
+            passwordStrengthBar.style.background = '#eee';
+            lengthRequirement.className = 'requirement invalid';
+            numberRequirement.className = 'requirement invalid';
+        }
+
+        // Check password strength
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 6) {
+                strength += 40;
+                lengthRequirement.className = 'requirement valid';
+                lengthRequirement.querySelector('.requirement-icon').textContent = '✓';
+            } else {
+                lengthRequirement.className = 'requirement invalid';
+                lengthRequirement.querySelector('.requirement-icon').textContent = '○';
+            }
+            
+            // Number check
+            if (/\d/.test(password)) {
+                strength += 30;
+                numberRequirement.className = 'requirement valid';
+                numberRequirement.querySelector('.requirement-icon').textContent = '✓';
+            } else {
+                numberRequirement.className = 'requirement invalid';
+                numberRequirement.querySelector('.requirement-icon').textContent = '○';
+            }
+            
+            // Special character check
+            if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+                strength += 30;
+            }
+            
+            // Update strength bar
+            passwordStrengthBar.style.width = strength + '%';
+            
+            if (strength < 40) {
+                passwordStrengthBar.style.background = '#e74c3c';
+            } else if (strength < 70) {
+                passwordStrengthBar.style.background = '#f39c12';
+            } else {
+                passwordStrengthBar.style.background = '#2ecc71';
+            }
+        }
+
+        // Validate password
+        function validatePassword(password) {
+            if (password.length < 6) {
+                newPasswordError.style.display = 'block';
+                return false;
+            }
+            newPasswordError.style.display = 'none';
+            return true;
+        }
+
+        // Validate password confirmation
+        function validatePasswordConfirmation(password, confirmation) {
+            if (password !== confirmation) {
+                confirmPasswordError.style.display = 'block';
+                return false;
+            }
+            confirmPasswordError.style.display = 'none';
+            return true;
+        }
+
+        // Event Listeners
+        passwordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = passwordInput.value;
+            
+            if (password === localStorage.getItem(JOURNAL_PASSWORD_KEY)) {
+                localStorage.setItem('journal_unlocked', 'true');
+                lockScreen.style.display = 'none';
+                journalContainer.style.display = 'block';
+                setCurrentDate();
+                loadEntries();
+            } else {
+                passwordError.style.display = 'block';
+                passwordInput.value = '';
+            }
+        });
+
+        newPasswordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newPasswordValue = newPasswordInput.value;
+            const confirmPasswordValue = confirmPasswordInput.value;
+            
+            if (newPasswordValue !== confirmPasswordValue) {
+                alert('كلمات السر غير متطابقة');
+                return;
+            }
+            
+            if (newPasswordValue.length < 4) {
+                alert('كلمة السر يجب أن تكون 4 أحرف على الأقل');
+                return;
+            }
+            
+            localStorage.setItem(JOURNAL_PASSWORD_KEY, newPasswordValue);
+            localStorage.setItem('journal_unlocked', 'true');
+            lockScreen.style.display = 'none';
+            journalContainer.style.display = 'block';
+            setCurrentDate();
+            loadEntries();
+        });
+
+        saveEntryBtn.addEventListener('click', saveEntry);
+        
+        newEntryBtn.addEventListener('click', newEntry);
+        
+        changePasswordBtn.addEventListener('click', changePassword);
+        
+        deleteEntriesBtn.addEventListener('click', showDeleteConfirmation);
+        
+        lockJournalBtn.addEventListener('click', function() {
+            if (confirm('هل تريد قفل الدفتر؟ سيتم تسجيل خروجك.')) {
+                lockJournal();
+            }
+        });
+
+        toggleSelectBtn.addEventListener('click', toggleSelectionMode);
+        
+        selectAllBtn.addEventListener('click', selectAllEntries);
+        
+        deselectAllBtn.addEventListener('click', deselectAllEntries);
+        
+        cancelSelection.addEventListener('click', function() {
+            selectedEntries.clear();
+            updateSelectionUI();
+        });
+        
+        deleteSelected.addEventListener('click', showDeleteConfirmation);
+
+        cancelChangePassword.addEventListener('click', function() {
+            changePasswordModal.style.display = 'none';
+            resetPasswordForm();
+        });
+
+        confirmChangePassword.addEventListener('click', function() {
+            const currentPasswordValue = currentPassword.value;
+            const newPasswordValue = newPassword.value;
+            const confirmNewPasswordValue = confirmNewPassword.value;
+            
+            // Reset errors
+            currentPasswordError.style.display = 'none';
+            newPasswordError.style.display = 'none';
+            confirmPasswordError.style.display = 'none';
+            
+            let isValid = true;
+            
+            // Validate current password
+            if (currentPasswordValue !== localStorage.getItem(JOURNAL_PASSWORD_KEY)) {
+                currentPasswordError.style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate new password
+            if (!validatePassword(newPasswordValue)) {
+                isValid = false;
+            }
+            
+            // Validate password confirmation
+            if (!validatePasswordConfirmation(newPasswordValue, confirmNewPasswordValue)) {
+                isValid = false;
+            }
+            
+            if (isValid) {
+                localStorage.setItem(JOURNAL_PASSWORD_KEY, newPasswordValue);
+                successMessage.style.display = 'block';
+                
+                setTimeout(() => {
+                    changePasswordModal.style.display = 'none';
+                    resetPasswordForm();
+                }, 1500);
+            }
+        });
+
+        cancelDelete.addEventListener('click', function() {
+            deleteConfirmModal.style.display = 'none';
+        });
+
+        confirmDelete.addEventListener('click', function() {
+            deleteEntries(Array.from(selectedEntries));
+            deleteConfirmModal.style.display = 'none';
+        });
+
+        // Password strength real-time check
+        newPassword.addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+        });
+
+        // Check if journal is already unlocked
+        if (localStorage.getItem('journal_unlocked') === 'true') {
+            lockScreen.style.display = 'none';
+            journalContainer.style.display = 'block';
+            setCurrentDate();
+            loadEntries();
+        }
+    </script>
+</body>
+</html>

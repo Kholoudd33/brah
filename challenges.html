@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحديات ومكافآت بَراح 🌿</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --beige-bg: #F7F3EF;
+      --dark-teal: #265340;
+      --medium-blue: rgba(167, 234, 174, 0.8);
+      --light-blue: #E1F5FE;
+      --white: #FFFFFF;
+      --text-dark: #263238;
+      --shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      --success-green: #81C784;
+    }
+
+    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+    body {
+      background-color: var(--beige-bg);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    header {
+      background-color: var(--white);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      color: var(--dark-teal);
+      font-size: 1.8rem;
+    }
+
+    /* وجوه المزاج */
+    .mood-section {
+      margin: 40px auto;
+    }
+
+    .mood-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .mood-icons button {
+      font-size: 2rem;
+      background-color: var(--white);
+      border: none;
+      border-radius: 50%;
+      padding: 15px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, background-color 0.3s;
+    }
+
+    .mood-icons button:hover {
+      background-color: var(--light-green);
+      transform: scale(1.1);
+    }
+
+    .mood-article {
+      margin: 25px auto;
+      max-width: 700px;
+      background-color: var(--white);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    /* قسم الإنجاز */
+    .achievement-section {
+      background-color: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 25px;
+    }
+
+    .achievement-section h3 {
+      color: var(--dark-teal);
+      margin-bottom: 15px;
+    }
+
+    .achievement-input {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 70%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button.add-btn {
+      background-color: var(--medium-blue);
+      color: var(--white);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button.add-btn:hover {
+      background-color: var(--dark-teal);
+    }
+
+    .plant-progress {
+      margin-top: 30px;
+    }
+
+    .plant-img {
+      width: 100px;
+      transition: transform 0.5s ease;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background-color: #ccc;
+      border-radius: 10px;
+      margin-top: 15px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background-color: var(--success-green);
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    /* زر العودة */
+    .back-btn {
+      display: inline-block;
+      margin: 40px auto;
+      background-color: var(--dark-teal);
+      color: var(--white);
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--medium-blue);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      padding: 25px;
+      font-size: 0.9rem;
+      color: var(--dark-teal);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>تحديات ومكافآت بَراح 🌼</h1>
+  </header>
+
+  <section class="mood-section">
+    <h2>كيف هو مزاجك اليوم؟</h2>
+    <div class="mood-icons">
+      <button onclick="showMood('happy')">😊</button>
+      <button onclick="showMood('bored')">😐</button>
+      <button onclick="showMood('sad')">😢</button>
+      <button onclick="showMood('tired')">😩</button>
+      <button onclick="showMood('sleepy')">😴</button>
+      <button onclick="showMood('active')">🤩</button>
+    </div>
+
+    <div id="moodText" class="mood-article"></div>
+  </section>
+
+  <section class="achievement-section">
+    <h3>شارك إنجازك اليوم 🌱</h3>
+    <div class="achievement-input">
+      <input type="text" id="achievementInput" placeholder="اكتب إنجازك هنا...">
+      <button class="add-btn" onclick="addAchievement()">إضافة</button>
+    </div>
+
+    <div class="plant-progress">
+      <img id="plantImage" src="img/seed.png" alt="نبتتك" class="plant-img">
+      <div class="progress-bar">
+        <div id="progress" class="progress"></div>
+      </div>
+    </div>
+
+    <p id="levelText" style="margin-top:10px; color: var(--dark-teal); font-weight: 500;">المستوى: بذرة 🌱</p>
+  </section>
+
+  <a href="index.html" class="back-btn">⬅ العودة إلى الصفحة الرئيسية</a>
+
+  <footer>© 2025 بَراح - جميع الحقوق محفوظة</footer>
+
+  <script>
+    const moodText = document.getElementById('moodText');
+    const plantImage = document.getElementById('plantImage');
+    const progress = document.getElementById('progress');
+    const levelText = document.getElementById('levelText');
+    let achievements = 0;
+
+    const moodArticles = {
+      happy: "رائع! سعادتك اليوم نقطة انطلاق. استمر بنشر الطاقة الإيجابية حولك 🤍",
+      bored: "الملل شعور طبيعي، جرب اليوم نشاط جديد ولو بسيط مثل المشي أو الاستماع لبودكاست 🌿",
+      sad: "الحزن لا يعني الضعف. امنح نفسك وقتًا وشارك مشاعرك مع شخص تثق به 💬",
+      tired: "التعب رسالة من جسدك بالراحة. خذ استراحة قصيرة واهتم بنفسك 🕊️",
+      sleepy: "جسمك يحتاج النوم لتجديد الطاقة. حاول النوم مبكرًا الليلة 😴",
+      active: "أنت في قمة نشاطك! استغلها لتحقيق شيء جديد اليوم 💪"
+    };
+
+    function showMood(mood) {
+      moodText.style.display = 'block';
+      moodText.innerHTML = moodArticles[mood];
+    }
+
+    function addAchievement() {
+      const input = document.getElementById('achievementInput');
+      if (input.value.trim() === "") return alert("اكتب إنجازك أولاً 🌿");
+      achievements++;
+      input.value = "";
+      updatePlant();
+    }
+
+    function updatePlant() {
+      let imgSrc = "img/seed.png";
+      let level = "بذرة ";
+
+      if (achievements >= 3 && achievements < 5) {
+        imgSrc = "img/sprout.png";
+        level = "براعم ";
+      } else if (achievements >= 5 && achievements < 10) {
+        imgSrc = "img/flower.png";
+        level = "زهرة ";
+      } else if (achievements >= 10 && achievements < 20) {
+        imgSrc = "img/tree.png";
+        level = "شجرة ";
+      } else if (achievements >= 20) {
+        imgSrc = "img/forest.png";
+        level = "غابة ";
+      }
+
+      plantImage.src = imgSrc;
+      progress.style.width = Math.min(achievements * 5, 100) + "%";
+      levelText.textContent = `المستوى: ${level}`;
+    }
+  </script>
+
+</body>
+</html>
